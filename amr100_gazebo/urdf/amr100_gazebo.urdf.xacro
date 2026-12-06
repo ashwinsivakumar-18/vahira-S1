@@ -6,6 +6,11 @@
 -->
 <robot name="amr100" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- drive:=diff_drive     Gazebo DiffDrive plugin, /cmd_vel straight into Gazebo (default)
+       drive:=joint_velocity  per-wheel velocity joints driven by the REAL ros2_control stack
+                              through simport (CANopen on vcan0) - see amr100_simport -->
+  <xacro:arg name="drive" default="diff_drive"/>
+
   <xacro:include filename="$(find amr100_description)/urdf/amr100.urdf.xacro"/>
 
   <!-- ===== sim-only optical frames (REP-103 optical: z fwd, x right, y down) ===== -->
@@ -133,6 +138,7 @@
 
   <!-- ===== drive + joint states ===== -->
   <gazebo>
+    <xacro:if value="${'$(arg drive)' == 'diff_drive'}">
     <plugin filename="ignition-gazebo-diff-drive-system" name="ignition::gazebo::systems::DiffDrive">
       <left_joint>left_wheel_joint</left_joint>
       <right_joint>right_wheel_joint</right_joint>
@@ -152,6 +158,16 @@
       <!-- wheel-odom TF stays inside Gazebo (not bridged); VSLAM owns odom -> base_footprint -->
       <tf_topic>wheel/tf</tf_topic>
     </plugin>
+    </xacro:if>
+    <xacro:if value="${'$(arg drive)' == 'joint_velocity'}">
+      <!-- topics: /model/amr100/joint/<joint>/cmd_vel (ignition.msgs.Double, rad/s) -->
+      <plugin filename="ignition-gazebo-joint-controller-system" name="ignition::gazebo::systems::JointController">
+        <joint_name>left_wheel_joint</joint_name>
+      </plugin>
+      <plugin filename="ignition-gazebo-joint-controller-system" name="ignition::gazebo::systems::JointController">
+        <joint_name>right_wheel_joint</joint_name>
+      </plugin>
+    </xacro:if>
     <plugin filename="ignition-gazebo-joint-state-publisher-system"
             name="ignition::gazebo::systems::JointStatePublisher">
       <topic>joint_states</topic>

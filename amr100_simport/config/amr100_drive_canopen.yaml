@@ -1,0 +1,79 @@
+# simport device: AMR100 dual-axis CiA 402 drive (CANopen node 1) on a virtual CAN bus.
+# The unmodified amr100_hardware plugin talks real CANopen to this; the behaviour node
+# (amr100_drive_sim.py) runs the drive logic and moves the Gazebo wheels.
+#
+#   ros2 run simport_ros simport_check amr100_drive_canopen.yaml      # validate + print bytes
+#
+# COB-IDs match amr100_hardware defaults: node 1, axis A = PDO slot 0, axis B = slot 1, host 127.
+device: amr100_drive
+port: { can: vcan0 }
+
+receive:
+  - name: nmt
+    fields:
+      - can_id: meta
+      - cmd: u8
+      - node: u8
+    match: { can_id: 0x000 }
+    to: { topic: /amr100_sim/drive/nmt }
+
+  - name: sync
+    fields:
+      - can_id: meta
+    match: { can_id: 0x080 }
+    to: { service: /amr100_sim/drive/sync }
+    reply: [tpdo_status, tpdo_velocity]
+
+  - name: sdo
+    endian: little
+    fields:
+      - can_id: meta
+      - cs: u8
+      - index: u16
+      - sub: u8
+      - data: u32
+    match: { can_id: 0x601 }
+    to: { service: /amr100_sim/drive/sdo }
+    reply: sdo_reply
+
+  - name: rpdo
+    endian: little
+    fields:
+      - can_id: meta
+      - controlword: u16
+      - target: i32
+    match: { can_id: [0x201, 0x301] }
+    to: { topic: /amr100_sim/drive/rpdo }
+
+  - name: heartbeat
+    fields:
+      - can_id: meta
+      - state: u8
+    match: { can_id: 0x77F }
+    to: { topic: /amr100_sim/drive/heartbeat }
+
+send:
+  - name: sdo_reply
+    stream: false
+    endian: little
+    fields:
+      - can_id: meta
+      - cs: u8
+      - index: u16
+      - sub: u8
+      - data: u32
+
+  - name: tpdo_status
+    stream: false
+    endian: little
+    fields:
+      - can_id: meta
+      - statusword: u16
+      - position: i32
+
+  - name: tpdo_velocity
+    stream: false
+    endian: little
+    fields:
+      - can_id: meta
+      - velocity: i32

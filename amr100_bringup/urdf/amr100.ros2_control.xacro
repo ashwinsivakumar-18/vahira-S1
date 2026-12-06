@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- ros2_control block for the real AMR100 (or mock hardware for desk tests). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="amr100_ros2_control" params="use_mock_hardware can_interface">
+    <ros2_control name="amr100_drive" type="system">
+      <hardware>
+        <xacro:if value="${use_mock_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:unless value="${use_mock_hardware}">
+          <plugin>amr100_hardware/Amr100SystemHardware</plugin>
+          <!-- full list + meaning: amr100_hardware/config/drive_defaults.yaml.  TODO = check drive manual -->
+          <param name="can_interface">${can_interface}</param>
+          <param name="host_node_id">127</param>
+          <param name="heartbeat_timeout_ms">200</param>
+          <param name="rx_timeout_ms">100</param>
+          <param name="enable_timeout_ms">3000</param>
+          <param name="operation_mode">3</param>
+          <param name="profile_acceleration">20000</param>        <!-- TODO -->
+          <param name="quick_stop_deceleration">60000</param>     <!-- TODO -->
+          <param name="encoder_counts_per_rev">4096</param>       <!-- TODO -->
+          <param name="gear_ratio">1.0</param>
+          <param name="velocity_unit">counts_per_second</param>   <!-- TODO -->
+          <param name="max_wheel_velocity">13.3</param>
+          <param name="configure_pdo">true</param>
+          <param name="auto_fault_reset">false</param>
+          <param name="left_node_id">1</param>
+          <param name="left_object_offset">0x000</param>
+          <param name="left_pdo_slot">0</param>
+          <param name="left_invert">false</param>
+          <param name="right_node_id">1</param>
+          <param name="right_object_offset">0x800</param>
+          <param name="right_pdo_slot">1</param>
+          <param name="right_invert">true</param>
+        </xacro:unless>
+      </hardware>
+
+      <joint name="left_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-13.3</param>
+          <param name="max">13.3</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="right_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-13.3</param>
+          <param name="max">13.3</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

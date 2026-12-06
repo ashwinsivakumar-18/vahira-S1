@@ -1,0 +1,13 @@
+# AMR100 fixed device names (real robot). Install:
+#   sudo cp 99-amr100.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# Find ids with:  udevadm info -a -n /dev/ttyUSB0 | grep -E 'idVendor|idProduct|serial'
+# Simulation uses simport ptys instead (/tmp/simport/<device>); drivers only change the port parameter.
+
+# IMU (UART / USB-serial)          -> /dev/amr100_imu          TODO set idVendor/idProduct/serial
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="TODO_IMU_SERIAL", SYMLINK+="amr100_imu", MODE="0660", GROUP="dialout"
+
+# Spare serial (barcode scanner / HMI / BMS) -> /dev/amr100_aux  TODO
+SUBSYSTEM=="tty", ATTRS{idVendor}=="TODO", ATTRS{idProduct}=="TODO", SYMLINK+="amr100_aux", MODE="0660", GROUP="dialout"
+
+# USB-CAN adapter for the servo drive -> network interface "can0" TODO (e.g. PEAK PCAN-USB 0c72:000c)
+SUBSYSTEM=="net", ACTION=="add", ATTRS{idVendor}=="0c72", ATTRS{idProduct}=="000c", NAME="can0"

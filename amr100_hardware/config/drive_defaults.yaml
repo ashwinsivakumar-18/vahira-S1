@@ -1,0 +1,25 @@
+# Reference of every <param> accepted by amr100_hardware/Amr100SystemHardware
+# (set them in amr100_bringup/urdf/amr100.ros2_control.xacro). Values marked TODO depend on the drive.
+can_interface: can0            # SocketCAN interface
+host_node_id: 127              # node id used for our heartbeat (must not clash with drives)
+heartbeat_timeout_ms: 200      # drive quick-stops if our heartbeat is missing this long (0x1016 + 0x6007)
+rx_timeout_ms: 100             # read() returns ERROR if no TPDO for this long
+enable_timeout_ms: 3000        # time allowed to reach OperationEnabled on activate
+operation_mode: 3              # 3 = profile velocity, 9 = cyclic synchronous velocity
+profile_acceleration: 20000    # TODO drive units (counts/s^2 typically)
+quick_stop_deceleration: 60000 # TODO drive units
+encoder_counts_per_rev: 4096   # TODO motor encoder counts per motor revolution
+gear_ratio: 1.0                # hub motor = 1
+velocity_unit: counts_per_second   # or rpm - TODO check the drive manual (0x60FF unit)
+max_wheel_velocity: 13.3       # rad/s clamp (13.3 rad/s * 0.075 m = 1.0 m/s)
+configure_pdo: true            # map PDOs via SDO on activate; false = use the drive's own mapping
+auto_fault_reset: false        # true = reset drive faults automatically (only if your safety concept allows)
+# Dual-axis drive on one node: axis B objects at +0x800, PDO slot 1.
+left_node_id: 1
+left_object_offset: 0x000
+left_pdo_slot: 0
+left_invert: false
+right_node_id: 1
+right_object_offset: 0x800
+right_pdo_slot: 1
+right_invert: true             # mirrored motor

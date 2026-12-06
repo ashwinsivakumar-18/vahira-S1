@@ -1,17 +1,15 @@
-"""RTAB-Map RGB-D VSLAM for AMR100.
+"""RTAB-Map RGB-D VSLAM for AMR100 (building block - normally started by
+`ros2 launch amr100_bringup amr100.launch.py mode:=sim vslam:=true`).
 
-Sim  (starts Gazebo too):  ros2 launch amr100_vslam vslam.launch.py
-Real robot (camera running): ros2 launch amr100_vslam vslam.launch.py sim:=false
-Localize in a saved map:     ros2 launch amr100_vslam vslam.launch.py localization:=true
+sim:=true uses sim time + Gazebo topics; localization:=true re-uses the saved map.
 Database: ~/.ros/amr100_rtabmap.db (wiped on start unless localization:=true)
 """
 import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition
-from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -55,12 +53,6 @@ def _nodes(context):
 
 
 def generate_launch_description():
-    sim_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(
-            get_package_share_directory('amr100_gazebo'), 'launch', 'sim.launch.py')),
-        launch_arguments={'rviz': 'false', 'wheel_odom_tf': 'false'}.items(),
-        condition=IfCondition(LaunchConfiguration('sim')))
-
     return LaunchDescription([
         DeclareLaunchArgument('sim', default_value='true'),
         DeclareLaunchArgument('localization', default_value='false'),
@@ -69,6 +61,5 @@ def generate_launch_description():
         DeclareLaunchArgument('database', default_value='~/.ros/amr100_rtabmap.db'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('rtabmap_viz', default_value='false'),
-        sim_launch,
         OpaqueFunction(function=_nodes),
     ])

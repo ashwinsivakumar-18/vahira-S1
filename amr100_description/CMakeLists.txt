@@ -3,7 +3,7 @@ project(amr100_description)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY urdf launch rviz config
+install(DIRECTORY urdf rviz config
   DESTINATION share/${PROJECT_NAME})
 
 ament_package()

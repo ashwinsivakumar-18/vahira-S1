@@ -7,7 +7,7 @@ URDF + RViz2 bringup for AMR100 (vahira-S1). Geometry is primitive boxes/cylinde
 cd ~/Desktop/Ashwin/vahira-S1
 rosdep install --from-paths . -iy && colcon build --symlink-install
 source install/setup.bash
-ros2 launch amr100_description display.launch.py
+ros2 launch amr100_bringup amr100.launch.py mode:=view
 ```
 
 Frames: `base_footprint → base_link` (drive-axle centre, z = 0.075) → `left/right_wheel_link`,

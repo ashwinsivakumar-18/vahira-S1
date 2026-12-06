@@ -1,7 +1,40 @@
+# colcon workspace
 build/
 install/
 log/
+src_ext/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# C++ / CMake
+*.o
+*.so
+*.a
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+core
+core.*
+
+# CAD backups / temp
 *.FCStd1
 *.bak.FCStd
-__pycache__/
+*.FCBak
+
+# ROS / sim runtime output
+*.db
+*.db3
+*.mcap
+rosbag2_*/
+*.bag
+
+# Editors / OS
 .vscode/
+.idea/
+*.swp
+*~
+.DS_Store
