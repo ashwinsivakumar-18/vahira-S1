@@ -1,10 +1,13 @@
-# Key frame positions (m) in base_link, derived from AMR100_layout_BOM.csv.
+# Key frame positions (m) in base_link, derived from cad/AMR100_Kitting.FCStd.
 # base_link = centre of drive axle (CAD origin X/Y, Z = 75 mm above ground).
 # Source of truth is urdf/amr100.urdf.xacro; this file is reference only.
 wheel_radius: 0.075
 wheel_separation: 0.410
-front_camera_link: [0.341, 0.0175, 0.135]   # yaw 0
-rear_camera_link:  [-0.341, -0.0175, 0.135] # yaw pi
+front_camera_link: [0.3447, 0.025, 0.1390]  # rpy 0 0.1396 0  (8 deg down)
+rear_camera_link:  [-0.3447, -0.025, 0.1390] # rpy 0 0.1396 pi
 imu_link:          [0.240, 0.035, 0.042]
-lidar_fl_link:     [0.300, 0.200, 0.081]    # yaw +45 deg
-lidar_rr_link:     [-0.300, -0.200, 0.081]  # yaw -135 deg
+tof_{fl,fr,rl,rr}: [+-0.3285, +-0.2285, 0.050] # diagonal outward
+cliff_{fl,fr}:     [0.310, +-0.080, -0.037]   # facing floor
+floor_camera_link: [0.250, 0.0, -0.034]       # facing floor, 41 mm clearance
+footprint:         [0.724, 0.524]             # incl. PU bumper
+height:            1.177                      # top of HMI (CAD)

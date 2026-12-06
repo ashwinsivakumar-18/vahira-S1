@@ -1,0 +1,7 @@
+build/
+install/
+log/
+*.FCStd1
+*.bak.FCStd
+__pycache__/
+.vscode/
