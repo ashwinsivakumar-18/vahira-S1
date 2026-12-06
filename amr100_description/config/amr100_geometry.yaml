@@ -1,0 +1,10 @@
+# Key frame positions (m) in base_link, derived from AMR100_layout_BOM.csv.
+# base_link = centre of drive axle (CAD origin X/Y, Z = 75 mm above ground).
+# Source of truth is urdf/amr100.urdf.xacro; this file is reference only.
+wheel_radius: 0.075
+wheel_separation: 0.410
+front_camera_link: [0.341, 0.0175, 0.135]   # yaw 0
+rear_camera_link:  [-0.341, -0.0175, 0.135] # yaw pi
+imu_link:          [0.240, 0.035, 0.042]
+lidar_fl_link:     [0.300, 0.200, 0.081]    # yaw +45 deg
+lidar_rr_link:     [-0.300, -0.200, 0.081]  # yaw -135 deg
