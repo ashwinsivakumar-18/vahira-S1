@@ -66,6 +66,38 @@ Visualization Manager:
     Max Value: 1
     Min Value: 0
     Normalize Range: true
+  - Class: rviz_default_plugins/LaserScan
+    Name: /lidar_fr/scan
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /lidar_fr/scan
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Size (m): 0.03
+    Style: Flat Squares
+    Color Transformer: FlatColor
+    Color: 255; 0; 0
+    Alpha: 1
+    Decay Time: 0
+  - Class: rviz_default_plugins/LaserScan
+    Name: /lidar_rl/scan
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /lidar_rl/scan
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Size (m): 0.03
+    Style: Flat Squares
+    Color Transformer: FlatColor
+    Color: 0; 255; 0
+    Alpha: 1
+    Decay Time: 0
   Global Options:
     Background Color: 48; 48; 48
     Fixed Frame: base_footprint

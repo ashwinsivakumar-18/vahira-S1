@@ -6,7 +6,10 @@ wheel_separation: 0.410
 front_camera_link: [0.3447, 0.025, 0.1390]  # rpy 0 0.1396 0  (8 deg down)
 rear_camera_link:  [-0.3447, -0.025, 0.1390] # rpy 0 0.1396 pi
 imu_link:          [0.240, 0.035, 0.042]
-tof_{fl,fr,rl,rr}: [+-0.3285, +-0.2285, 0.050] # diagonal outward
+tof_fl:            [0.3285, 0.2285, 0.050]    # yaw +45 deg
+tof_rr:            [-0.3285, -0.2285, 0.050]  # yaw -135 deg
+lidar_fr_link:     [0.306, -0.206, 0.095]     # yaw -45 deg, scan plane 170 mm
+lidar_rl_link:     [-0.306, 0.206, 0.095]     # yaw +135 deg
 cliff_{fl,fr}:     [0.310, +-0.080, -0.037]   # facing floor
 floor_camera_link: [0.250, 0.0, -0.034]       # facing floor, 41 mm clearance
 footprint:         [0.724, 0.524]             # incl. PU bumper

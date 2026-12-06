@@ -4,7 +4,7 @@ AMR100 differential-drive AMR. This repo is a colcon workspace (`build/ install/
 
 | Path | Contents |
 |---|---|
-| `cad/` | CAD: `AMR100_Kitting.FCStd` (base + kitting rack), bracket-fix macro |
+| `cad/` | CAD: `AMR100_Kitting.FCStd` (base + kitting rack), STEP, BOM |
 | `amr100_description/` | URDF (xacro) + RViz2 bringup |
 | `amr100_gazebo/` | Gazebo Fortress sim: sensors, world, ros_gz bridge |
 | `amr100_vslam/` | RTAB-Map RGB-D VSLAM (sim + real robot) |
@@ -36,7 +36,7 @@ ros2 launch amr100_vslam vslam.launch.py localization:=true
 ```
 
 ## TF tree
-`map → odom → base_footprint → base_link → {wheels, casters, front/rear_camera_link, imu_link, rack_link, tof_*_link, cliff_*_link, floor_camera_link}`
+`map → odom → base_footprint → base_link → {wheels, casters, front/rear_camera_link, imu_link, rack_link, lidar_fr/rl_link, tof_fl/rr_link, cliff_*_link, floor_camera_link}`
 - `map → odom`: rtabmap
 - `odom → base_footprint`: rgbd_odometry (VSLAM) or Gazebo wheel odom (`sim.launch.py` alone)
 
@@ -46,6 +46,7 @@ ros2 launch amr100_vslam vslam.launch.py localization:=true
 | `/cmd_vel` | Twist (in) |
 | `/front_camera/color/{image_raw,camera_info}`, `/front_camera/depth/image_raw` | RGB-D (also `rear_camera`) |
 | `/imu/data` | Imu |
+| `/lidar_fr/scan`, `/lidar_rl/scan` | LaserScan (275°) |
 | `/wheel/odom`, `/ground_truth/odom` | Odometry (ground truth in `world` frame, for VSLAM error) |
 | `/odom`, `/map`, `/cloud_map`, `/mapPath` | VSLAM outputs |
 

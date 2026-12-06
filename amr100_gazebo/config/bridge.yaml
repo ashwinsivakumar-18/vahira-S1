@@ -75,3 +75,14 @@
   gz_type_name: ignition.msgs.Image
   direction: GZ_TO_ROS
 
+# safety lidars (FR + RL)
+- ros_topic_name: /lidar_fr/scan
+  gz_topic_name: /lidar_fr/scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: ignition.msgs.LaserScan
+  direction: GZ_TO_ROS
+- ros_topic_name: /lidar_rl/scan
+  gz_topic_name: /lidar_rl/scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: ignition.msgs.LaserScan
+  direction: GZ_TO_ROS
