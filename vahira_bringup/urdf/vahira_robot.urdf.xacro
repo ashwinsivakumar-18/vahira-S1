@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- Real robot = description + ros2_control. -->
+<robot name="vahira" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="use_mock_hardware" default="false"/>
+  <xacro:arg name="can_interface" default="can0"/>
+
+  <xacro:include filename="$(find vahira_description)/urdf/vahira.urdf.xacro"/>
+  <xacro:include filename="$(find vahira_bringup)/urdf/vahira.ros2_control.xacro"/>
+
+  <xacro:vahira_ros2_control use_mock_hardware="$(arg use_mock_hardware)"
+                             can_interface="$(arg can_interface)"/>
+</robot>

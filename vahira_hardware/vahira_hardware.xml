@@ -1,0 +1,10 @@
+<library path="vahira_hardware">
+  <class name="vahira_hardware/VahiraSystemHardware"
+         type="vahira_hardware::VahiraSystemHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Vahira-S1 differential drive: two hub motors on a CiA 402 (dual-axis) servo drive over CANopen / SocketCAN.
+      Velocity command, position + velocity feedback.
+    </description>
+  </class>
+</library>
