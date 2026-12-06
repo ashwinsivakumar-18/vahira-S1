@@ -7,7 +7,7 @@ set -u
 STEPS="${*:-1 2 3 4 5 6}"
 want(){ [[ " $STEPS " == *" $1 "* ]]; }
 export ROS_DOMAIN_ID=77
-export IGN_PARTITION="amr100_check_$$"
+export IGN_PARTITION="vahira_check_$$"
 export GZ_PARTITION="$IGN_PARTITION"
 WS="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$WS/log/check_report.txt"
@@ -26,18 +26,18 @@ fi
 set +u; source "$WS/install/setup.bash"; set -u
 
 if want 2; then say "=== 2. unit tests"
-T=300 run "colcon test --packages-select amr100_hardware && colcon test-result --verbose | tail -20"
+T=300 run "colcon test --packages-select vahira_hardware && colcon test-result --verbose | tail -20"
 
 fi
 if want 3; then say "=== 3. URDF"
-for x in amr100_description/urdf/amr100.urdf.xacro amr100_gazebo/urdf/amr100_gazebo.urdf.xacro \
-         "amr100_bringup/urdf/amr100_robot.urdf.xacro use_mock_hardware:=true"; do
-  run "xacro $x > /tmp/amr100_check.urdf && check_urdf /tmp/amr100_check.urdf | head -3"
+for x in vahira_description/urdf/vahira.urdf.xacro vahira_gazebo/urdf/vahira_gazebo.urdf.xacro \
+         "vahira_bringup/urdf/vahira_robot.urdf.xacro use_mock_hardware:=true"; do
+  run "xacro $x > /tmp/vahira_check.urdf && check_urdf /tmp/vahira_check.urdf | head -3"
 done
 
 fi
 if want 4; then say "=== 4. mock hardware: ros2_control + diff_drive"
-ros2 launch amr100_bringup amr100.launch.py mode:=mock rviz:=false > "$WS/log/check_mock.log" 2>&1 &
+ros2 launch vahira_bringup vahira.launch.py mode:=mock rviz:=false > "$WS/log/check_mock.log" 2>&1 &
 P=$!; sleep 12
 run "ros2 control list_controllers"
 run "ros2 control list_hardware_interfaces"
@@ -49,25 +49,25 @@ say "--- mock log errors:"; grep -iE "error|fatal|exception" "$WS/log/check_mock
 fi
 if want 5; then say "=== 5. real hardware interface on vcan0 + fake drive"
 if ip link show vcan0 &>/dev/null; then
-  python3 -u "$WS/amr100_hardware/scripts/fake_cia402_drive.py" --iface vcan0 > "$WS/log/check_fakedrive.log" 2>&1 &
+  python3 -u "$WS/vahira_hardware/scripts/fake_cia402_drive.py" --iface vcan0 > "$WS/log/check_fakedrive.log" 2>&1 &
   F=$!; sleep 1
-  ros2 launch amr100_bringup amr100.launch.py mode:=real can_interface:=vcan0 rviz:=false > "$WS/log/check_vcan.log" 2>&1 &
+  ros2 launch vahira_bringup vahira.launch.py mode:=real can_interface:=vcan0 rviz:=false > "$WS/log/check_vcan.log" 2>&1 &
   P=$!; sleep 12
   run "ros2 control list_controllers"
   T=10 run "ros2 topic pub -t 30 -r 10 /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.3}}'"
   T=10 run "ros2 topic echo --once /wheel/odom --field pose.pose.position"
   T=10 run "ros2 topic echo --once /joint_states"
   kill -INT $P; sleep 3; kill -9 $P $F 2>/dev/null
-  say "--- vcan log:"; grep -iE "amr100|error|warn|enabled" "$WS/log/check_vcan.log" | head -40 >> "$OUT"
+  say "--- vcan log:"; grep -iE "vahira|error|warn|enabled" "$WS/log/check_vcan.log" | head -40 >> "$OUT"
   say "--- fake drive log:"; head -20 "$WS/log/check_fakedrive.log" >> "$OUT"
 else
-  say "vcan0 missing - run: ros2 run amr100_bringup setup_can.sh vcan0   (needs sudo), then rerun"
+  say "vcan0 missing - run: ros2 run vahira_bringup setup_can.sh vcan0   (needs sudo), then rerun"
 fi
 
 fi
 if want 6; then say "=== 6. Gazebo headless drive test"
 OTHER=$(pgrep -fa "ign gazebo|gz sim" | grep -v pgrep); [ -n "$OTHER" ] && say "NOTE other Gazebo running (isolated by partition): $OTHER"
-ros2 launch amr100_gazebo sim.launch.py rviz:=false gz_extra:=-s > "$WS/log/check_gz.log" 2>&1 &
+ros2 launch vahira_gazebo sim.launch.py rviz:=false gz_extra:=-s > "$WS/log/check_gz.log" 2>&1 &
 P=$!; sleep 25
 T=10 run "ros2 topic echo --once /ground_truth/odom --field pose.pose.position"
 T=10 run "ros2 topic pub -t 30 -r 10 /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.3}}'"
